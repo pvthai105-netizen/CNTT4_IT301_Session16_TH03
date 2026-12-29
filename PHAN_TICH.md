@@ -45,19 +45,15 @@ Trả về (result, count)
 Độ phức tạp: tốt nhất $O(n)$ (1 lượt), trung bình/xấu nhất $O(n^2)$; bộ nhớ phụ $O(n)$.
 
 ### Lưu đồ
-```mermaid
-flowchart TD
-    S([Bắt đầu]) --> Init["result = copy, count = 0, i = 0"]
-    Init --> Out{"i < n - 1?"}
-    Out -->|Không| End([Trả về result, count])
-    Out -->|Có| Flag["swagger = False, count += 1, j = 0"]
-    Flag --> In{"j < n - 1 - i?"}
-    In -->|Có| Cmp{"Sai thứ tự?"}
-    Cmp -->|Có| Sw["Đổi chỗ, swagger = True"] --> J["j += 1"] --> In
-    Cmp -->|Không| J
-    In -->|Không| Brk{"swagger == False?"}
-    Brk -->|Có| End
-    Brk -->|Không| I["i += 1"] --> Out
+```text
+Bắt đầu -> Tạo bản sao result, count = 0, i = 0
+  -> [i < n - 1?] --(Không)--> Trả về (result, count)
+        | (Có)
+  -> swagger = False, count += 1, j = 0
+  -> [j < n - 1 - i?] --(Không)--> [swagger == False?] --(Có)--> Trả về (result, count)
+        | (Có)                              | (Không) -> i += 1 (quay lại i < n - 1)
+  -> [Sai thứ tự?] --(Có)--> Đổi chỗ, swagger = True -> j += 1
+        | (Không) ------------------------------------> j += 1 (quay lại j < n - 1 - i)
 ```
 
 ### Chạy tay (`mode = "gio"`, `make_shows()`)
